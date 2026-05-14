@@ -1,0 +1,59 @@
+/* ── Timeline / Experience Section ── */
+.timeline{position:relative;padding-left:2rem;margin-top:3rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.1),transparent);
+}
+
+/* Items start hidden; .visible makes them appear */
+.timeline-item{
+  position:relative;padding-bottom:3rem;padding-left:2rem;
+  opacity:0;transform:translateX(-20px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.timeline-item.visible{opacity:1;transform:translateX(0)}
+
+/* Timeline dot */
+.timeline-dot{
+  position:absolute;left:-2.35rem;top:6px;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.7);
+  background:rgba(255,255,255,0.2);
+  transition:background .3s, box-shadow .3s, border-color .3s;
+}
+.timeline-item:hover .timeline-dot{
+  background:#fff;border-color:#fff;
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Timeline card — glass */
+.timeline-card{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:16px;padding:1.75rem;
+  backdrop-filter:blur(16px);
+  transition:border-color .3s, box-shadow .3s, background .3s;
+}
+.timeline-item:hover .timeline-card{
+  background:rgba(255,255,255,0.18);
+  border-color:rgba(255,255,255,0.4);
+  box-shadow:0 8px 40px rgba(0,0,0,0.2);
+}
+
+/* Card text */
+.timeline-date{
+  font-size:.75rem;color:rgba(255,255,255,0.9);font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;
+}
+.timeline-role{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;margin-bottom:.25rem;color:#fff}
+.timeline-company{font-size:.875rem;color:rgba(255,255,255,0.75);margin-bottom:1rem}
+
+/* Bullet points */
+.timeline-points{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.timeline-points li{
+  font-size:.875rem;color:rgba(255,255,255,0.8);
+  display:flex;gap:.75rem;line-height:1.6;
+}
+.timeline-points li::before{
+  content:'›';color:#fff;flex-shrink:0;font-size:1rem;margin-top:1px;
+}

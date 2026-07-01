@@ -4,6 +4,7 @@
   --pink:#ec4899;--pink-light:#f472b6;
   --cyan:#06b6d4;--cyan-light:#22d3ee;
   --amber:#f59e0b;--amber-light:#fbbf24;
+  --emerald:#10b981;--emerald-light:#34d399;
   --bg:#07070f;--bg2:#0d0d1a;--bg3:#111122;
   --surface:#13132a;--surface2:#1a1a35;
   --text:#e8e8f0;--text2:#9898b8;--text3:#5a5a7a;
@@ -120,6 +121,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 0;backdrop-
 .tag-pink{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3);color:var(--pink-light)}
 .tag-cyan{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:var(--cyan-light)}
 .tag-amber{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--amber-light)}
+.tag-emerald{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:var(--emerald-light)}
 
 /* Timeline */
 .timeline{position:relative;padding-left:2rem;margin-top:3rem}

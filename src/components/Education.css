@@ -82,6 +82,9 @@
   font-weight:500;text-decoration:none;
 }
 .acad-proj-link:hover{opacity:.7}
+.acad-proj-link.live-link{
+  color:#38bdf8;
+}
 
 /* ── Image Animation ── */
 @keyframes slideInRightFull {

@@ -8,10 +8,6 @@ function Hero() {
       <div className="container">
         <div className="hero-content">
           <div className="hero-text">
-            <div className="hero-badge">
-              <span className="hero-badge-dot" />
-              Available for opportunities
-            </div>
             <h1 className="hero-name">
               <span className="shimmer-text">Shaik<br />Abbas</span>
             </h1>
@@ -40,10 +36,11 @@ function Hero() {
 
           <div className="stats-card">
             {[
-              { icon: "🚀", num: "6+", label: "Projects Built", color: "rgba(99,102,241,0.15)" },
+              { icon: "🎓", num: "300+", label: "Lives Impacted", color: "rgba(6,182,212,0.15)" },
+              { icon: "📍", num: "3y+", label: "Experience", color: "rgba(245,158,11,0.15)" },
+              { icon: "🚀", num: "15+", label: "Projects Built", color: "rgba(99,102,241,0.15)" },
               { icon: "⚡", num: "10+", label: "Skills Mastered", color: "rgba(236,72,153,0.15)" },
-              { icon: "🎓", num: "90+", label: "Students Taught", color: "rgba(6,182,212,0.15)" },
-              { icon: "📍", num: "2y+", label: "Experience", color: "rgba(245,158,11,0.15)" },
+
             ].map((s) => (
               <div className="stat-item" key={s.label}>
                 <div className="stat-icon" style={{ background: s.color }}>{s.icon}</div>

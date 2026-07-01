@@ -3,26 +3,18 @@ import "./Experience.css";
 
 const EXP_DATA = [
   {
-    role: "Software Development Instructor",
+    role: "Software Developer and Instructor",
     company: "NxtWave — Hyderabad",
-    date: "Jul 2025 – Present",
+    date: "May 2025 – Present",
     n8n: true,
     points: [
-      "Delivered structured training on HTML5, CSS3, JavaScript, React.js and modern web technologies.",
-      "Conducted hands-on coding sessions to enhance problem-solving and debugging skills.",
-      "Introduced Generative AI (GenAI) concepts and guided learners in practical AI use cases.",
-      "Trained students on n8n workflow automation — built live AI pipelines for news summarisation, LinkedIn job tracking, social content generation, and auto-internship applications.",
-      "Designed and deployed 5+ real-world n8n workflows as teaching demos, combining OpenAI, HTTP nodes, webhooks, and cron scheduling.",
-    ],
-  },
-  {
-    role: "Software Developer Faculty Trainee",
-    company: "NxtWave — Hyderabad",
-    date: "May 2025 – Jul 2025",
-    points: [
-      "Completed intensive faculty training on software development fundamentals.",
-      "Applied web development skills including HTML, CSS, and JavaScript.",
-      "Assisted in preparing training material and supporting student learning.",
+      "Promoted to Software Developer after completing intensive faculty training on software development fundamentals.",
+      "Delivered structured training on HTML5, CSS3, JavaScript, React.js, Node.js, Express.js, MongoDB, and modern web technologies to 300+ students, strengthening their full-stack development foundations.",
+      "Conducted hands-on coding sessions to enhance problem-solving and debugging skills through real-world scenarios and practical exercises.",
+      "Introduced Generative AI (GenAI) concepts and guided learners in implementing practical AI-driven solutions and use cases.",
+      "Trained students on n8n workflow automation — built live AI pipelines for news summarisation, LinkedIn job tracking, social content generation, and automated internship applications.",
+      "Designed and deployed 5+ real-world n8n workflows as teaching demonstrations, integrating OpenAI, HTTP nodes, webhooks, and cron scheduling for end-to-end automation.",
+      "Applied web development skills (HTML, CSS, JS) and assisted in preparing training materials to support student learning."
     ],
   },
   {
@@ -64,6 +56,18 @@ function Experience() {
       { threshold: 0, rootMargin: "0px 0px -50px 0px" }
     );
     itemRefs.current.forEach((el) => el && obs.observe(el));
+
+    // Check initial visibility
+    itemRefs.current.forEach((el, idx) => {
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const rootBottom = window.innerHeight - 50; // accounting for rootMargin
+        if (rect.top < rootBottom && rect.bottom > 0) {
+          setVisibleItems((v) => [...new Set([...v, idx])]);
+        }
+      }
+    });
+
     return () => obs.disconnect();
   }, []);
 

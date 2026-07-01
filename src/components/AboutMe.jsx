@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import "./AboutMe.css";
-import developerPhoto from "../assets/shaik_abbas_photo.png";
+const developerPhoto = "https://res.cloudinary.com/dcxtfyagi/image/upload/v1782887841/abbas_avbdok.jpg";
 
 const WHAT_I_DO = [
   { icon: "🖥️", text: "Build Full Stack Web Applications" },
@@ -11,14 +11,14 @@ const WHAT_I_DO = [
 ];
 
 const TECH_TAGS = [
-  { label: "React.js ⚛️",      color: "tag-indigo" },
-  { label: "Node.js 🚀",        color: "tag-cyan"   },
-  { label: "MongoDB 🍃",        color: "tag-cyan"   },
-  { label: "Python 🐍",         color: "tag-amber"  },
-  { label: "Generative AI 🧠",  color: "tag-pink"   },
-  { label: "AI Agents 🤖",      color: "tag-pink"   },
-  { label: "RAG Apps 📚",       color: "tag-indigo" },
-  { label: "n8n ⚙️",            color: "tag-amber"  },
+  { label: "React.js ⚛️", color: "tag-indigo" },
+  { label: "Node.js 🚀", color: "tag-cyan" },
+  { label: "MongoDB 🍃", color: "tag-cyan" },
+  { label: "Python 🐍", color: "tag-amber" },
+  { label: "Generative AI 🧠", color: "tag-pink" },
+  { label: "AI Agents 🤖", color: "tag-pink" },
+  { label: "RAG Apps 📚", color: "tag-indigo" },
+  { label: "n8n ⚙️", color: "tag-amber" },
 ];
 
 /* Utility: wrap keyword with a gradient <span> */
@@ -74,18 +74,13 @@ function AboutMe() {
               />
               <div className="about-photo-ring" />
               <div className="about-photo-glow" />
-              {/* floating badge */}
-              <div className="about-photo-badge">
-                <span className="about-badge-dot" />
-                Available for opportunities
-              </div>
             </div>
 
             {/* mini stat chips below photo */}
             <div className="about-mini-stats">
               {[
-                { icon: "🚀", val: "6+",  lbl: "Projects" },
-                { icon: "🧠", val: "10+", lbl: "Skills"   },
+                { icon: "🚀", val: "15+", lbl: "Projects" },
+                { icon: "🧠", val: "10+", lbl: "Skills" },
                 { icon: "⚙️", val: "n8n", lbl: "Automation" },
               ].map((s) => (
                 <div className="about-mini-stat" key={s.lbl}>
@@ -107,27 +102,15 @@ function AboutMe() {
             </p>
 
             <p className="about-bio">
-              A passionate developer with a strong interest in building{" "}
-              <KB>scalable web applications</KB> and{" "}
-              <KB>intelligent automation solutions</KB>.
+              👋 Hi, I’m a developer passionate about building <KB>scalable web apps</KB> and <KB>intelligent automation solutions</KB>.
             </p>
 
             <p className="about-bio">
-              I work with modern technologies like{" "}
-              <GK>React.js ⚛️</GK>, <GK>Node.js 🚀</GK>,{" "}
-              <GK>MongoDB 🍃</GK>, and <GK>Python 🐍</GK> to create{" "}
-              <KB>responsive</KB> and <KB>user-friendly applications</KB>.
-              Alongside web development, I actively explore{" "}
-              <GK>Generative AI 🧠</GK>, <GK>AI Agents 🤖</GK>,{" "}
-              <GK>RAG applications 📚</GK>, and workflow automation using{" "}
-              <GK>n8n ⚙️</GK>.
+              I work with modern tech like <GK>React.js ⚛️</GK>, <GK>Node.js 🚀</GK>, <GK>MongoDB 🍃</GK>, and <GK>Python 🐍</GK> to craft <KB>responsive, user-friendly experiences</KB>. Beyond traditional web development, I am deeply involved in the AI space—building with <GK>Generative AI 🧠</GK>, <GK>AI Agents 🤖</GK>, <GK>RAG architectures 📚</GK>, and designing custom workflow automations using <GK>n8n ⚙️</GK>.
             </p>
 
             <p className="about-bio">
-              I enjoy solving <KB>real-world problems</KB> through technology
-              and continuously learning emerging tools in{" "}
-              <GK>Web Development 🌐</GK> + <GK>AI 🤖</GK> +{" "}
-              <GK>Automation ⚙️</GK>.
+              My sweet spot is the intersection of <GK>Web Development 🌐</GK> + <GK>AI 🤖</GK> + <GK>Automation ⚙️</GK>. I thrive on solving <KB>real-world problems</KB> through technology and am always learning the next big tool to make it happen.
             </p>
 
             {/* tech tags */}

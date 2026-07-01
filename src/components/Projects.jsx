@@ -2,12 +2,13 @@ import { useState } from "react";
 import "./Projects.css";
 
 const PROJECTS = [
+  { emoji: "🌾", title: "AgroBuddy — M.Tech Project", desc: "ML & DL framework for crop recommendations, fertiliser suggestions, and plant disease prediction using image processing.", tech: ["Python", "TensorFlow", "Keras", "Deep Learning", "Image Processing"], color: "tag-cyan", live: "https://agro-buddy-pro.base44.app" },
   { emoji: "🛍️", title: "E-commerce Application", desc: "Full-stack e-commerce UI with product listing, cart management, checkout flow, and JWT-based authentication.", tech: ["React.js", "Context API", "Node.js", "Express", "JWT"], color: "tag-indigo", link: "https://github.com/shaikabbas0914-ai/React-E-commerce.git" },
   { emoji: "🎬", title: "Movie Search App", desc: "Movie discovery app with search, detailed view, and favourites. Integrated TMDB API for real-time data.", tech: ["React.js", "React Router", "TMDB API"], color: "tag-pink", link: "https://github.com/shaikabbas0914-ai/React-Movie-App.git" },
   { emoji: "🌤️", title: "Weather Application", desc: "Responsive weather app fetching real-time data by city, with loading states and error handling for great UX.", tech: ["React.js", "Fetch API", "OpenWeather API"], color: "tag-cyan", link: "https://github.com/shaikabbas0914-ai/React-Weather-app.git" },
   { emoji: "📝", title: "Notes Application", desc: "CRUD-based notes app with create, edit, and delete functionality. Persistent storage via localStorage.", tech: ["React.js", "Hooks", "Local Storage"], color: "tag-amber", link: "https://github.com/shaikabbas0914-ai/React-Note-App.git" },
   { emoji: "✅", title: "Todo Application", desc: "Task management app with filtering (All, Completed, Pending). Controlled components and form handling.", tech: ["React.js", "Hooks"], color: "tag-indigo", link: "https://github.com/shaikabbas0914-ai/React-ToDoList.git" },
-  { emoji: "🌾", title: "AgroBuddy — M.Tech Project", desc: "ML & DL framework for crop recommendations, fertiliser suggestions, and plant disease prediction using image processing.", tech: ["Python", "TensorFlow", "Keras", "Deep Learning", "Image Processing"], color: "tag-cyan", link: "#" },
+
 ];
 
 const N8N_PROJECTS = [
@@ -24,6 +25,9 @@ const N8N_PROJECTS = [
 
 function N8nCard({ proj }) {
   const [imgError, setImgError] = useState(false);
+  const githubLink = proj.github || (proj.link && proj.link.includes("github.com") ? proj.link : null);
+  const liveLink = proj.live || (proj.link && !proj.link.includes("github.com") && proj.link !== "#" ? proj.link : null);
+
   return (
     <div className="n8n-card">
       {!imgError ? (
@@ -37,7 +41,10 @@ function N8nCard({ proj }) {
         <div className="tags-wrap">{proj.tags.map((t) => <span key={t} className="tag tag-amber">{t}</span>)}</div>
         <div className="n8n-card-footer">
           <span className="n8n-badge">⚙️ n8n Workflow</span>
-          <a href={proj.link} target="_blank" rel="noopener noreferrer" className="n8n-link">GitHub ↗</a>
+          <div style={{ display: "flex", gap: "0.8rem", alignItems: "center" }}>
+            {githubLink && <a href={githubLink} target="_blank" rel="noopener noreferrer" className="n8n-link">GitHub ↗</a>}
+            {liveLink && <a href={liveLink} target="_blank" rel="noopener noreferrer" className="n8n-link live-link">View Live 🌐</a>}
+          </div>
         </div>
       </div>
     </div>
@@ -58,18 +65,25 @@ function Projects() {
 
         {tab === "react" && (
           <div className="projects-grid">
-            {PROJECTS.map((p, i) => (
-              <div className="project-card" key={i}>
-                <div className="project-emoji">{p.emoji}</div>
-                <div className="project-title">{p.title}</div>
-                <div className="project-desc">{p.desc}</div>
-                <div className="tags-wrap">{p.tech.map((t) => <span key={t} className={`tag ${p.color}`}>{t}</span>)}</div>
-                <div className="project-footer">
-                  <div />
-                  {p.link !== "#" && <a href={p.link} target="_blank" rel="noopener noreferrer" className="project-link">GitHub ↗</a>}
+            {PROJECTS.map((p, i) => {
+              const githubLink = p.github || (p.link && p.link.includes("github.com") ? p.link : null);
+              const liveLink = p.live || (p.link && !p.link.includes("github.com") && p.link !== "#" ? p.link : null);
+              return (
+                <div className="project-card" key={i}>
+                  <div className="project-emoji">{p.emoji}</div>
+                  <div className="project-title">{p.title}</div>
+                  <div className="project-desc">{p.desc}</div>
+                  <div className="tags-wrap">{p.tech.map((t) => <span key={t} className={`tag ${p.color}`}>{t}</span>)}</div>
+                  <div className="project-footer">
+                    <div />
+                    <div style={{ display: "flex", gap: "0.8rem", alignItems: "center" }}>
+                      {githubLink && <a href={githubLink} target="_blank" rel="noopener noreferrer" className="project-link">GitHub ↗</a>}
+                      {liveLink && <a href={liveLink} target="_blank" rel="noopener noreferrer" className="project-link live-link">View Live 🌐</a>}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 

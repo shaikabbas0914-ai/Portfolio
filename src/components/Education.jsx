@@ -55,7 +55,8 @@ const ACADEMIC_PROJECTS = {
 const LANGS = [
   { lang: "English", level: "Fluent", color: "tag-indigo" },
   { lang: "Hindi", level: "Fluent", color: "tag-cyan" },
-  { lang: "Telugu", level: "Native", color: "tag-amber" },
+  { lang: "Telugu", level: "Fluent", color: "tag-amber" },
+  { lang: "Urdu", level: "Native", color: "tag-emerald" }
 ];
 
 const CERTS = [

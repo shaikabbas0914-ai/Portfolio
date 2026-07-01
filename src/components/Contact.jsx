@@ -46,7 +46,7 @@ function Contact() {
             <div className="contact-social">
               {[
                 { icon: <img src="https://res.cloudinary.com/dcxtfyagi/image/upload/v1778646515/d86885d6-789e-4274-ae1c-2cd9b03aa7a3_lzzzvr.png" alt="GitHub" className="social-gh-icon" />, link: "https://github.com/shaikabbas0914-ai", label: "GitHub" },
-                { icon: "💼", link: "https://linkedin.com/in/shaik-abbas-b52613224", label: "LinkedIn" },
+                { icon: "💼", link: "https://www.linkedin.com/in/shaik-abbas-1a314b254/", label: "LinkedIn" },
                 { icon: "📧", link: "mailto:shaikabbas0914@gmail.com", label: "Email" },
               ].map((s) => (
                 <a href={s.link} key={s.label} className="social-btn" target="_blank" rel="noopener noreferrer" title={s.label}>
